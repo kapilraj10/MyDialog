@@ -14,63 +14,28 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
     }
 
-    public void onBackPressed()
-    {
-        // Create the object of
-        // AlertDialog Builder class
-        AlertDialog.Builder builder
-                = new AlertDialog
-                .Builder(MainActivity.this);
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
 
-        // Set the message show for the Alert time
-        builder.setMessage("Do you want to exit ?");
+        // Do NOT call super.onBackPressed() here.
+        AlertDialog.Builder builder =
+                new AlertDialog.Builder(MainActivity.this);
 
-        // Set Alert Title
         builder.setTitle("Alert !");
-
-        // Set Cancelable false
-        // for when the user clicks on the outside
-        // the Dialog Box then it will remain show
+        builder.setMessage("Do you want to exit ?");
         builder.setCancelable(false);
 
-        // Set the positive button with yes name
-        // OnClickListener method is use of
-        // DialogInterface interface.
+        builder.setPositiveButton("Yes",
+                (DialogInterface dialog, int which) -> {
+                    finish();
+                });
 
-        builder.setPositiveButton(
-                        "Yes", new DialogInterface.OnClickListener() {
+        builder.setNegativeButton("No",
+                (DialogInterface dialog, int which) -> {
+                    dialog.cancel();
+                });
 
-                            @Override
-                            public void onClick(DialogInterface dialog,
-                                                int which)
-                            {
-
-                                // When the user click yes button
-                                // then app will close
-                                finish();
-                            }
-                        });
-
-        // Set the Negative button with No name
-        // OnClickListener method is use
-        // of DialogInterface interface.
-        builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
-
-                            @Override
-                            public void onClick(DialogInterface dialog,
-                                                int which)
-                            {
-
-                                // If user click no
-                                // then dialog box is canceled.
-                                dialog.cancel();
-                            }
-                        });
-
-        // Create the Alert dialog
-        AlertDialog alertDialog = builder.create();
-
-        // Show the Alert Dialog box
-        alertDialog.show();
+        builder.create().show();
     }
 }
